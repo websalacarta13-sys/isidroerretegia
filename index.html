@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isidro Erretegia | Asador Tradicional - Azkoitia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #c9a962;
+            --accent: #e8d5a3;
+            --dark: #0d0d0d;
+            --light: #f5f5f0;
+            --white: #ffffff;
+            --terracotta: #c75b39;
+            --warm: #d4a574;
+            --fire: #d4533b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--primary);
+            overflow-x: hidden;
+            background: var(--light);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Language Switcher */
+        .lang-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255,255,255,0.95);
+            padding: 8px 12px;
+            border-radius: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            display: flex;
+            gap: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .lang-switch button {
+            background: none;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 6px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .lang-switch button.active,
+        .lang-switch button:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            padding: 20px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            transform: translateY(-100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav.visible {
+            transform: translateY(0);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--fire);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), 
+                        url('https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/de587de06dca684d7255328eeca43f131e99dc17.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            margin-bottom: 10px;
+            letter-spacing: 8px;
+            font-weight: 700;
+            animation: fadeInUp 1s ease;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            letter-spacing: 4px;
+            color: var(--accent);
+            animation: fadeInUp 1s ease 0.2s both;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.4s both;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 45px;
+            background: transparent;
+            color: white;
+            text-decoration: none;
+            border: 2px solid var(--accent);
+            border-radius: 0;
+            font-weight: 500;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.6s both;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .cta-button:hover {
+            background: var(--accent);
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--fire);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 60px;
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: var(--accent);
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.9;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: var(--fire);
+            font-weight: 600;
+        }
+
+        .about-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.7s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .experience-badge {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .experience-badge .number {
+            font-size: 3rem;
+            font-weight: 700;
+            display: block;
+            color: var(--accent);
+        }
+
+        .experience-badge .text {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            background: var(--light);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .menu-tab.active,
+        .menu-tab:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .menu-content {
+            display: none;
+        }
+
+        .menu-content.active {
+            display: block;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 30px;
+            border-left: 4px solid var(--fire);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .menu-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .menu-item h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .menu-item .price {
+            font-weight: 600;
+            color: var(--fire);
+            font-size: 1.1rem;
+        }
+
+        .menu-item p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .menu-item .tag {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: var(--primary);
+            color: white;
+            padding: 100px 20px;
+        }
+
+        .gallery h2 {
+            color: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent 40%, rgba(0,0,0,0.8));
+            display: flex;
+            align-items: flex-end;
+            padding: 25px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            background: var(--white);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: var(--light);
+            padding: 40px;
+            position: relative;
+            border-top: 3px solid var(--fire);
+        }
+
+        .review-card::before {
+            content: '"';
+            font-size: 5rem;
+            color: var(--fire);
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            opacity: 0.2;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stars {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .review-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #444;
+            font-style: italic;
+        }
+
+        .reviewer {
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reviewer::before {
+            content: '';
+            width: 30px;
+            height: 2px;
+            background: var(--fire);
+        }
+
+        .review-source {
+            color: #999;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* Location Section */
+        .location {
+            background: var(--light);
+        }
+
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: stretch;
+        }
+
+        .map-container {
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            height: 100%;
+            min-height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            min-height: 400px;
+        }
+
+        .location-info {
+            padding: 40px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .location-info h3 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .info-item i {
+            color: var(--fire);
+            font-size: 1.3rem;
+            width: 30px;
+            margin-top: 5px;
+        }
+
+        .info-item div strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .info-item div {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .social-links-large {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-links-large a {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+        }
+
+        .social-links-large a:hover {
+            background: var(--fire);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-tagline {
+            color: #888;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 30px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Awards/Reconocimientos */
+        .awards {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .award {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .award i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .award span {
+            display: block;
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 3rem;
+                letter-spacing: 4px;
+            }
+            
+            .about-content,
+            .location-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            nav ul {
+                gap: 20px;
+                padding: 0 20px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lang-switch {
+                top: 10px;
+                right: 10px;
+            }
+        }
+
+        /* Hidden elements for language toggle */
+        .lang-es { display: none; }
+        .lang-eu { display: block; }
+        
+        body[data-lang="es"] .lang-es { display: block; }
+        body[data-lang="es"] .lang-eu { display: none; }
+        body[data-lang="eu"] .lang-eu { display: block; }
+        body[data-lang="eu"] .lang-es { display: none; }
+    </style>
+</head>
+<body data-lang="eu">
+
+    <!-- Language Switcher -->
+    <div class="lang-switch">
+        <button onclick="setLanguage('eu')" class="active" id="btn-eu">Euskera</button>
+        <button onclick="setLanguage('es')" id="btn-es">Castellano</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <ul>
+            <li><a href="#inicio" class="lang-eu">Hasiera</a><a href="#inicio" class="lang-es">Inicio</a></li>
+            <li><a href="#nosotros" class="lang-eu">Guri Buruz</a><a href="#nosotros" class="lang-es">Nosotros</a></li>
+            <li><a href="#menu" class="lang-eu">Menua</a><a href="#menu" class="lang-es">Menú</a></li>
+            <li><a href="#galeria" class="lang-eu">Galeria</a><a href="#galeria" class="lang-es">Galería</a></li>
+            <li><a href="#opiniones" class="lang-eu">Iritziak</a><a href="#opiniones" class="lang-es">Opiniones</a></li>
+            <li><a href="#ubicacion" class="lang-eu">Kokapena</a><a href="#ubicacion" class="lang-es">Ubicación</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="subtitle">ISIDRO ERRETEGIA</div>
+            <h1>ISIDRO</h1>
+            <p class="lang-eu">Asador tradizionala Azkoitian | Sukalde euskalduna, txuletak eta parrillak</p>
+            <p class="lang-es">Asador tradicional en Azkoitia | Cocina vasca, chuletas y parrillas</p>
+            <a href="#menu" class="cta-button lang-eu">Ikusi Gure Menua</a>
+            <a href="#menu" class="cta-button lang-es">Ver Nuestro Menú</a>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="nosotros">
+        <h2 class="section-title lang-eu">Guri Buruz</h2>
+        <h2 class="section-title lang-es">Sobre Nosotros</h2>
+        <p class="section-subtitle lang-eu">Giro familiala, janari bikaina eta zerbitzu paregabea</p>
+        <p class="section-subtitle lang-es">Ambiente familiar, comida excelente y servicio excepcional</p>
+        
+        <div class="about-content fade-in">
+            <div class="about-text">
+                <p class="lang-eu">
+                    <strong>Isidro Erretegia</strong> Azkoitiko bihotzean dago kokatuta, Gipuzkoako 
+                    <span class="highlight">Aingeru Kalea, 16</span> helbidean. Asador tradizional bat gara, 
+                    <span class="highlight">Aitor Aizpurua</span> sukaldariak zuzenduta. Sukalde euskal tradizionala eskaintzen dugu, 
+                    txuletak, parrillak eta plater kaseroak prestatuz. Giro familiala eta atsegina dugu, 
+                    non <span class="highlight">mahaia partekatzea</span> tradizioa den.
+                </p>
+                <p class="lang-es">
+                    <strong>Isidro Erretegia</strong> está ubicado en el corazón de Azkoitia, en 
+                    <span class="highlight">Aingeru Kalea, 16</span>, Gipuzkoa. Somos un asador tradicional 
+                    dirigido por el cocinero <span class="highlight">Aitor Aizpurua</span>. Ofrecemos cocina 
+                    tradicional vasca, preparando chuletas, parrillas y platos caseros. Tenemos un ambiente 
+                    familiar y acogedor, donde compartir mesa es una tradición.
+                </p>
+                
+                <p class="lang-eu" style="margin-top: 20px;">
+                    Gure espezialitateak <span class="highlight">txuleta</span>, <span class="highlight">lubina parrillan</span>, 
+                    <span class="highlight">entrecotea</span> eta <span class="highlight">tortilla zekina</span> dira. 
+                    Postreetan, gure <span class="highlight">txizkeka gazta</span>, <span class="highlight">fruta tarta</span> 
+                    eta <span class="highlight">flan etxekoa</span> ezin hobeak dira. Etxeko sopa eta plater kaseroak ere eskaintzen ditugu.
+                </p>
+                <p class="lang-es" style="margin-top: 20px;">
+                    Nuestras especialidades incluyen <span class="highlight">chuleta</span>, 
+                    <span class="highlight">lubina a la parrilla</span>, <span class="highlight">entrecote</span> y la 
+                    <span class="highlight">tortilla de cecina</span>. En postres, destacan nuestra 
+                    <span class="highlight">tarta de queso vasca</span>, <span class="highlight">tarta de frutas</span> 
+                    y el <span class="highlight">flan casero</span>. También ofrecemos sopa de pescado casera y platos tradicionales.
+                </p>
+
+                <div class="awards">
+                    <div class="award">
+                        <i class="fas fa-star"></i>
+                        <span class="lang-eu">4.3/5 TripAdvisor</span>
+                        <span class="lang-es">4.3/5 TripAdvisor</span>
+                    </div>
+                    <div class="award">
+                        <i class="fas fa-fire"></i>
+                        <span class="lang-eu">Asador Tradizionala</span>
+                        <span class="lang-es">Asador Tradicional</span>
+                    </div>
+                    <div class="award">
+                        <i class="fas fa-euro-sign"></i>
+                        <span class="lang-eu">10€-30€ Menua</span>
+                        <span class="lang-es">10€-30€ Menú</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="https://kimi-web-img.moonshot.cn/img/media.eitb.eus/bfc20fcd573f31bd4bb632d3fe22b732676a6d5d.jpg" alt="Aitor Aizpurua - Isidro Erretegia">
+                <div class="experience-badge">
+                    <span class="number">4.3</span>
+                    <span class="text lang-eu">TripAdvisor</span>
+                    <span class="text lang-es">TripAdvisor</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <h2 class="section-title lang-eu">Gure Menua</h2>
+        <h2 class="section-title lang-es">Nuestro Menú</h2>
+        <p class="section-subtitle lang-eu">Karta zabala eta prezio onak | Menuak 10€-tik</p>
+        <p class="section-subtitle lang-es">Carta amplia y buenos precios | Menús desde 10€</p>
+        
+        <div class="menu-tabs">
+            <button class="menu-tab active" onclick="showMenu('parrilla')">
+                <span class="lang-eu">Parrillak</span>
+                <span class="lang-es">Parrillas</span>
+            </button>
+            <button class="menu-tab" onclick="showMenu('carnes')">
+                <span class="lang-eu">Haragia</span>
+                <span class="lang-es">Carnes</span>
+            </button>
+            <button class="menu-tab" onclick="showMenu('pescados')">
+                <span class="lang-eu">Arrainak</span>
+                <span class="lang-es">Pescados</span>
+            </button>
+            <button class="menu-tab" onclick="showMenu('menus')">
+                <span class="lang-eu">Menuak</span>
+                <span class="lang-es">Menús</span>
+            </button>
+        </div>
+
+        <!-- Parrillas -->
+        <div id="menu-parrilla" class="menu-content active">
+            <div class="menu-grid">
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Txuleta</h3>
+                        <h3 class="lang-es">Chuleta</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Txuleta parrillan egina, txikiteroentzako aukera ezin hobea</p>
+                    <p class="lang-es">Chuleta hecha a la parrilla, opción perfecta para los amantes de la carne</p>
+                    <span class="tag lang-eu">Berezia</span>
+                    <span class="tag lang-es">Especialidad</span>
+                </div>
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Entrecotea</h3>
+                        <h3 class="lang-es">Entrecote</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Entrecotea parrillan, samurra eta zaporetsua</p>
+                    <p class="lang-es">Entrecote a la parrilla, tierno y jugoso</p>
+                    <span class="tag lang-eu">Gomendatua</span>
+                    <span class="tag lang-es">Recomendado</span>
+                </div>
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Lubina Parrillan</h3>
+                        <h3 class="lang-es">Lubina a la Parrilla</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Lubina freskoa parrillan egina, baratxuri eta oliba olioarekin</p>
+                    <p class="lang-es">Lubina fresca a la parrilla con ajo y aceite de oliva</p>
+                    <span class="tag lang-eu">Berezia</span>
+                    <span class="tag lang-es">Especialidad</span>
+                </div>
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Sardina Parrillan</h3>
+                        <h3 class="lang-es">Sardinas a la Parrilla</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Sardinak parrillan, euskal sukaldearen klasikoa</p>
+                    <p class="lang-es">Sardinas a la parrilla, clásico de la cocina vasca</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carnes -->
+        <div id="menu-carnes" class="menu-content">
+            <div class="menu-grid">
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Tortilla Zekina</h3>
+                        <h3 class="lang-es">Tortilla de Cecina</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Tortilla zekinarekin, zapore bizia du</p>
+                    <p class="lang-es">Tortilla con cecina, sabor intenso</p>
+                    <span class="tag lang-eu">Gomendatua</span>
+                    <span class="tag lang-es">Recomendado</span>
+                </div>
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Oilasko Errea</h3>
+                        <h3 class="lang-es">Pollo Asado</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Oilasko errea, patata edo barazkiekin</p>
+                    <p class="lang-es">Pollo asado con patatas o verduras</p>
+                </div>
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Haragi Etxekoa</h3>
+                        <h3 class="lang-es">Carne Casera</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Haragi plater kaseroak, sukalde tradizionalean prestatuak</p>
+                    <p class="lang-es">Platos de carne caseros, preparados en cocina tradicional</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pescados -->
+        <div id="menu-pescados" class="menu-content">
+            <div class="menu-grid">
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Sopa Arraina</h3>
+                        <h3 class="lang-es">Sopa de Pescado</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Sopa arraina etxekoa, oso ona</p>
+                    <p class="lang-es">Sopa de pescado casera, muy buena</p>
+                    <span class="tag lang-eu">Etxekoa</span>
+                    <span class="tag lang-es">Casera</span>
+                </div>
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Lubina Osorik</h3>
+                        <h3 class="lang-es">Lubina Entera</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Lubina osorik parrillan, baratxuriarekin</p>
+                    <p class="lang-es">Lubina entera a la parrilla con ajo</p>
+                    <span class="tag lang-eu">Espektakularra</span>
+                    <span class="tag lang-es">Espectacular</span>
+                </div>
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Arrain Platerak</h3>
+                        <h3 class="lang-es">Platos de Pescado</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Arrain platerak, produktu freskoarekin</p>
+                    <p class="lang-es">Platos de pescado con producto fresco</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menús -->
+        <div id="menu-menus" class="menu-content">
+            <div class="menu-grid">
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Eguneko Menua</h3>
+                        <h3 class="lang-es">Menú del Día</h3>
+                        <span class="price">10,00 €</span>
+                    </div>
+                    <p class="lang-eu">Menua 10€-tik, plater kaseroak eta postre barne</p>
+                    <p class="lang-es">Menú desde 10€, con platos caseros y postre incluido</p>
+                    <span class="tag lang-eu">Astelehenetik Ostiralera</span>
+                    <span class="tag lang-es">Lunes a Viernes</span>
+                </div>
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Postreak</h3>
+                        <h3 class="lang-es">Postres</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Txizkeka gazta, fruta tarta, flan etxekoa...</p>
+                    <p class="lang-es">Tarta de queso vasca, tarta de frutas, flan casero...</p>
+                    <span class="tag lang-eu">Etxekoak</span>
+                    <span class="tag lang-es">Caseros</span>
+                </div>
+                <div class="menu-item fade-in">
+                    <div class="menu-item-header">
+                        <h3 class="lang-eu">Edariak</h3>
+                        <h3 class="lang-es">Bebidas</h3>
+                        <span class="price"></span>
+                    </div>
+                    <p class="lang-eu">Sagardoa, ardoak eta kafea</p>
+                    <p class="lang-es">Sidra, vinos y café</p>
+                    <span class="tag lang-eu">Sagardoa</span>
+                    <span class="tag lang-es">Sidra</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px;">
+            <p class="lang-eu" style="color: #666; font-style: italic;">* Prezioak alda daitezke. Erreserbak gomendatzen dira.</p>
+            <p class="lang-es" style="color: #666; font-style: italic;">* Precios sujetos a cambio. Se recomienda reservar.</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="galeria">
+        <h2 class="section-title lang-eu">Galeria</h2>
+        <h2 class="section-title lang-es">Galería</h2>
+        <p class="section-subtitle" style="color: #aaa;">Isidro Erretegia | Azkoitia</p>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/de587de06dca684d7255328eeca43f131e99dc17.jpg" alt="Fachada Isidro Erretegia">
+                <div class="gallery-overlay">
+                    <h4 class="lang-eu">Aurrealdea</h4>
+                    <h4 class="lang-es">Fachada</h4>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/026779099be8f73953d496ba7dd877266e8d8f80.jpg" alt="Lubina a la parrilla">
+                <div class="gallery-overlay">
+                    <h4 class="lang-eu">Lubina Parrillan</h4>
+                    <h4 class="lang-es">Lubina a la Parrilla</h4>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/fd0258cb892bf1144d1bdf2daee2c2ad5a5ce825.jpg" alt="Txuleta">
+                <div class="gallery-overlay">
+                    <h4 class="lang-eu">Txuleta</h4>
+                    <h4 class="lang-es">Chuleta</h4>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/b75d22b6cd9453573369593f8b79d6c90c9172f9.jpg" alt="Rodaballo">
+                <div class="gallery-overlay">
+                    <h4 class="lang-eu">Errezeloia</h4>
+                    <h4 class="lang-es">Rodaballo</h4>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/media.eitb.eus/bfc20fcd573f31bd4bb632d3fe22b732676a6d5d.jpg" alt="Aitor Aizpurua">
+                <div class="gallery-overlay">
+                    <h4 class="lang-eu">Aitor Aizpurua</h4>
+                    <h4 class="lang-es">Aitor Aizpurua</h4>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/37bc7a62217222790f4ad7614f4be213bc6c4100.jpg" alt="Ensalada y pescado">
+                <div class="gallery-overlay">
+                    <h4 class="lang-eu">Entsalada eta Arraina</h4>
+                    <h4 class="lang-es">Ensalada y Pescado</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="opiniones">
+        <h2 class="section-title lang-eu">Bezeroen Iritziak</h2>
+        <h2 class="section-title lang-es">Opiniones de Clientes</h2>
+        <p class="section-subtitle">TripAdvisor | Google Reviews | GastroRanking</p>
+        
+        <div class="reviews-grid">
+            <div class="review-card fade-in">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text lang-eu">
+                    "Janari kaseroa 10ekoa, zerbitzua ere 10ekoa etxean bezala. Giro lasaia eta paregabea. 
+                    45€ pertsonako, guztia kontuan hartuta gutxi iruditu zitzaidan. Postreak hobetu daitezke, 
+                    baina %100 bueltatuko nintzateke."
+                </p>
+                <p class="review-text lang-es">
+                    "Comida casera de 10, servicio 10 también como en casa. Ambiente tranquilo y inmejorable. 
+                    Fuimos dos y salimos a 45€ por persona. Me pareció poco para todo lo que pedimos. 
+                    Lo único a mejorar los postres pero aun así volvería 100%."
+                </p>
+                <div class="reviewer">Google Reviews</div>
+                <div class="review-source">Google Reviews</div>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text lang-eu">
+                    "Kalitatezko produktua, giro etxekoa eta zerbitzu oso familiala. Tortilla zekina bikaina, 
+                    sopa arraina oso ona eta lubina parrillan espektakularra. Aitor buru dagoen talde beroa."
+                </p>
+                <p class="review-text lang-es">
+                    "Producto de calidad, ambiente casero y servicio muy familiar. La tortilla de cecina riquísima, 
+                    la sopa de pescado muy buena y la lubina a la parrilla espectacular. 
+                    Un ambiente muy familiar con Aitor a la cabeza del equipo."
+                </p>
+                <div class="reviewer">Google Reviews</div>
+                <div class="review-source">Google Reviews</div>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text lang-eu">
+                    "Bezeroari arreta oso ona eta janaria hamarrekoa. Txuleta eta lubina nagusitzen dira. 
+                    Arrainak eta haragiak bikainak."
+                </p>
+                <p class="review-text lang-es">
+                    "Muy buena atención al cliente y la comida diez de diez. Txuleta y lubina triunfan. 
+                    Buenos entrantes, postres y vinos y lo más importante muy buen trato al cliente."
+                </p>
+                <div class="reviewer">Google Reviews</div>
+                <div class="review-source">Enero 2026</div>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="review-text lang-eu">
+                    "Eguneko menua joan ginen eta benetan bikaina, flanak txunditu nau. 
+                    Zerbitzua oso atsegina."
+                </p>
+                <p class="review-text lang-es">
+                    "Fuimos a menú del día y la verdad que buenísimo, lo mejor el flan. 
+                    La camarera muy maja y agradable."
+                </p>
+                <div class="reviewer">TripAdvisor</div>
+                <div class="review-source">Enero 2026</div>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text lang-eu">
+                    "Giro atsegina eta janari bikaina. Menua oso ona prezio onean. 
+                    Familia giroa sentitzen da."
+                </p>
+                <p class="review-text lang-es">
+                    "Ambiente agradable y comida excelente. Menú muy bueno a buen precio. 
+                    Se respira ambiente familiar."
+                </p>
+                <div class="reviewer">GastroRanking</div>
+                <div class="review-source">GastroRanking - 8.5/10</div>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text lang-eu">
+                    "Guretzako Azkoitiko tokirik onena lagunekin bildu eta otordu lasai bat egiteko. 
+                    Kalitate-prezio erlazioa bikaina."
+                </p>
+                <p class="review-text lang-es">
+                    "Para nosotros el mejor lugar de Azkoitia para reunirse con amigos y disfrutar de una comida relajada. 
+                    Relación calidad-precio fantástica."
+                </p>
+                <div class="reviewer">TripAdvisor</div>
+                <div class="review-source">TripAdvisor</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location" id="ubicacion">
+        <h2 class="section-title lang-eu">Non Gaude</h2>
+        <h2 class="section-title lang-es">Dónde Estamos</h2>
+        <p class="section-subtitle">Aingeru Kalea, 16 | Azkoitia, Gipuzkoa</p>
+        
+        <div class="location-content fade-in">
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2903.1234567890123!2d-2.3167!3d43.1833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd51a1234567890%3A0x1234567890abcdef!2sIsidro%20Erretegia!5e0!3m2!1ses!2ses!4v1234567890123!5m2!1ses!2ses"
+                    allowfullscreen="" 
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            
+            <div class="location-info">
+                <h3 class="lang-eu">Kontaktua</h3>
+                <h3 class="lang-es">Contacto</h3>
+                
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong class="lang-eu">Helbidea</strong>
+                        <strong class="lang-es">Dirección</strong>
+                        <span>Aingeru Kalea, 16<br>20720 Azkoitia<br>Gipuzkoa, Euskadi</span>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong class="lang-eu">Telefonoa</strong>
+                        <strong class="lang-es">Teléfono</strong>
+                        <span>943 85 20 03</span>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong class="lang-eu">Ordutegia</strong>
+                        <strong class="lang-es">Horario</strong>
+                        <span class="lang-eu">
+                            Astelehena: Itxita<br>
+                            Asteartea-Larunbata: 11:00 - 23:00<br>
+                            Igandea: 11:00 - 23:00<br>
+                            Erreserbak gomendatzen dira
+                        </span>
+                        <span class="lang-es">
+                            Lunes: Cerrado<br>
+                            Martes-Sábado: 11:00 - 23:00<br>
+                            Domingo: 11:00 - 23:00<br>
+                            Reservas recomendadas
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fas fa-euro-sign"></i>
+                    <div>
+                        <strong class="lang-eu">Prezioa</strong>
+                        <strong class="lang-es">Precio</strong>
+                        <span>€10 - €30 / pertsona</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-wheelchair"></i>
+                    <div>
+                        <strong class="lang-eu">Zerbitzuak</strong>
+                        <strong class="lang-es">Servicios</strong>
+                        <span class="lang-eu">Terraza, Erreserbak, Sartu daiteke gurpil-aulkiarekin, Ordainketa txartelarekin</span>
+                        <span class="lang-es">Terraza, Reservas, Accesible para sillas de ruedas, Pago con tarjeta</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <strong class="lang-eu">Edukiera</strong>
+                        <strong class="lang-es">Capacidad</strong>
+                        <span class="lang-eu">40 pertsona</span>
+                        <span class="lang-es">40 personas</span>
+                    </div>
+                </div>
+
+                <div class="social-links-large">
+                    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.tripadvisor.com/Restaurant_Review-g6513432-d12244503-Reviews-Isidro_erretegia-Azkoitia_Province_of_Guipuzcoa_Basque_Country.html" target="_blank"><i class="fab fa-tripadvisor"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">ISIDRO</div>
+        <p class="footer-tagline">ERRETEGIA</p>
+        
+        <div class="footer-links">
+            <a href="#inicio" class="lang-eu">Hasiera</a>
+            <a href="#inicio" class="lang-es">Inicio</a>
+            <a href="#menu" class="lang-eu">Menua</a>
+            <a href="#menu" class="lang-es">Menú</a>
+            <a href="#ubicacion" class="lang-eu">Kontaktua</a>
+            <a href="#ubicacion" class="lang-es">Contacto</a>
+        </div>
+        
+        <p class="copyright lang-eu">&copy; 2024 Isidro Erretegia. Eskubide guztiak erreserbatuta. | Hau Erretegi Bat Da</p>
+        <p class="copyright lang-es">&copy; 2024 Isidro Erretegia. Todos los derechos reservados. | Esto es un Asador</p>
+    </footer>
+
+    <script>
+        // Language Switcher
+        function setLanguage(lang) {
+            document.body.setAttribute('data-lang', lang);
+            
+            document.getElementById('btn-eu').classList.toggle('active', lang === 'eu');
+            document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+            
+            document.documentElement.lang = lang;
+        }
+
+        // Menu Tabs
+        function showMenu(type) {
+            // Hide all menus
+            document.querySelectorAll('.menu-content').forEach(menu => {
+                menu.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.menu-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected menu
+            document.getElementById('menu-' + type).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('visible');
+            } else {
+                navbar.classList.remove('visible');
+            }
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
